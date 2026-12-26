@@ -430,5 +430,76 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
   }
 })();
 </script>
+<style>
+/* ===== V2 ATTRACTIVE GLOW-UP ===== */
+#progressHearts{position:fixed;top:0;left:0;height:4px;z-index:9997;background:linear-gradient(90deg,#ff5d8f,#ffb3c6,#ffd6e0,#ff8fab);width:0%;box-shadow:0 0 14px rgba(255,105,135,.9);border-radius:0 99px 99px 0}
+#progressHearts::after{content:"♥";position:absolute;right:-8px;top:-9px;color:#ff8fab;font-size:14px;text-shadow:0 0 10px rgba(255,105,135,.9)}
+#starCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+section,.hero,.letter,.songs,.final,.why,.reasons,.ask{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,140,170,.32),transparent 42%),radial-gradient(circle at 18% 82%,rgba(255,93,143,.22),transparent 36%);pointer-events:none}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-4deg);width:56px;height:22px;background:rgba(255,240,200,.75);border-left:1px dashed rgba(0,0,0,.12);border-right:1px dashed rgba(0,0,0,.12);border-radius:2px;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.polaroid .ph{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -18px 30px rgba(0,0,0,.12)}
+h2{letter-spacing:.01em}
+.songs h2,.why h2,.reasons h2,.ask h2,.final h2{background:linear-gradient(120deg,#fff7ee,#ffb3c6,#ff8fab,#fff7ee);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+.why-card,.reason-card,.song-card{position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.why-card::after,.reason-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,179,198,.20),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.why-card:hover::after,.reason-card:hover::after,.song-card:hover::after{opacity:1}
+.why-card:hover,.reason-card:hover,.song-card:hover{transform:translateY(-8px) scale(1.02);border-color:rgba(255,179,198,.65);box-shadow:0 26px 55px rgba(0,0,0,.45),0 0 32px rgba(255,105,135,.35)}
+.song-card::before{content:"🎵";position:absolute;top:10px;right:14px;font-size:1.1rem;opacity:.75;animation:bob 2.4s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.reveal.in{opacity:1;transform:none}
+#toTop{overflow:hidden}
+#toTop::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,179,198,.65),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-80%}55%,100%{left:160%}}
+.final::before{content:"";position:absolute;left:50%;top:50%;width:min(72vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(255,179,198,.35);box-shadow:0 0 0 26px rgba(255,105,135,.05),0 0 90px rgba(255,105,135,.28),inset 0 0 70px rgba(255,105,135,.14);animation:ringPulse 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes ringPulse{50%{transform:translate(-50%,-50%) scale(1.06);opacity:.75}}
+.final>*{position:relative;z-index:2}
+.lock-card{padding:2.2rem 1.8rem;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 40px rgba(255,105,135,.22)}
+.btn-yes{position:relative;overflow:hidden}
+.btn-yes::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,105,135,.45),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+</style>
+<div id="progressHearts"></div>
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+<script>
+(function(){
+  /* scroll progress hearts bar */
+  var bar=document.getElementById('progressHearts');
+  addEventListener('scroll',function(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(max>0?(scrollY/max*100):0)+'%';
+  },{passive:true});
+
+  /* twinkling star sky */
+  var c=document.getElementById('starCanvas'),x=c.getContext('2d'),W,H,stars=[];
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];for(var i=0;i<130;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.4,p:Math.random()*6.28,hue:Math.random()<.25?'#ffd6e0':'#ffffff'})}
+  rs();addEventListener('resize',rs);
+  (function twinkle(t){
+    x.clearRect(0,0,W,H);
+    stars.forEach(function(s){
+      var a=.35+.65*Math.abs(Math.sin(t/900+s.p));
+      x.globalAlpha=a;x.fillStyle=s.hue;x.shadowBlur=8;x.shadowColor='#ff8fab';
+      x.beginPath();x.arc(s.x,s.y,s.r,0,6.29);x.fill();
+    });
+    x.globalAlpha=1;x.shadowBlur=0;requestAnimationFrame(twinkle);
+  })(0);
+
+  /* reveal sections/cards on scroll */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.why-card,.reason-card,.song-card,.letter-card,.ask h2,.final h2,.polaroid').forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%6)*70)+'ms';io.observe(el)});
+
+  /* cursor glow following pointer on cards */
+  document.querySelectorAll('.why-card,.reason-card,.song-card').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+  });
+
+  /* gentle title float on hero */
+  var h1=document.querySelector('.hero h1');
+  if(h1){h1.style.animation='shimmer 5s linear infinite, heroFloat 5s ease-in-out infinite';var st=document.createElement('style');st.textContent='@keyframes heroFloat{50%{transform:translateY(-7px)}}';document.head.appendChild(st);}
+})();
+</script>
 </body>
 </html>
