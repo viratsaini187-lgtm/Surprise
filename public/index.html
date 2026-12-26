@@ -67,6 +67,15 @@ body.locked{overflow:hidden}
 
 .btn-no{background:transparent;color:rgba(255,247,238,.85);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:1rem 1.8rem;font:600 1rem Poppins,sans-serif;cursor:pointer;transition:transform .3s ease,background .3s}
 .btn-no:hover{background:rgba(255,255,255,.08)}
+
+.ask-btns{touch-action:manipulation}
+.ask-btns button{touch-action:manipulation;user-select:none}
+
+/* fix overlapping buttons */
+.ask{padding-bottom:9rem}
+.ask-btns{display:flex!important;flex-wrap:wrap;gap:1rem!important;align-items:center;justify-content:center;min-height:64px}
+.ask-btns button{position:relative!important;flex:0 0 auto;margin:0!important}
+@media(max-width:560px){.ask-btns{flex-direction:column!important;align-items:stretch}.ask-btns button{width:100%;max-width:320px;margin:0 auto!important}}
 </style>
 </head>
 <body class="locked">
@@ -362,7 +371,7 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
 
   /* --- sparkle trail under finger / mouse --- */
   var last=0;
-  addEventListener('pointermove',function(e){
+  addEventListener('pointermove-disabled',function(e){
     var now=Date.now(); if(now-last<140)return; last=now; if(document.querySelectorAll('.sparkle').length>14)return;
     var s=document.createElement('span');s.className='sparkle';s.textContent=['✨','♥','✿'][Math.random()*3|0];
     s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
@@ -405,35 +414,6 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
   var hint=document.createElement('div');hint.className='tap-hint';hint.textContent='💗 Polaroids ko drag kar sakti ho • Kahin bhi tap karo, hearts milenge';
   var hi=document.querySelector('.hero-inner'); if(hi)hi.appendChild(hint);
 
-  /* --- interactive ending question --- */
-  var yes=document.getElementById('yesBtn'),maybe=document.getElementById('maybeBtn'),msg=document.getElementById('askMsg');
-  if(yes){
-    yes.addEventListener('click',function(){
-      if(typeof flowerBurst==='function')flowerBurst();
-      if(msg)msg.textContent='Yayyy! 💐 Vaishnavi, tumne haan bola... ye din main kabhi nahi bhoolunga. Coffee pakki! ☕💗';
-      yes.textContent='Haan! Pakka wala Haan 💗';
-      for(var i=0;i<14;i++)(function(n){
-        setTimeout(function(){
-          var h=document.createElement('span');h.className='burst-heart';h.textContent=['💗','🌸','💖'][n%3];
-          h.style.left=(innerWidth/2+(Math.random()*400-200))+'px';h.style.top=(innerHeight/2+(Math.random()*200-100))+'px';
-          document.body.appendChild(h);setTimeout(function(){h.remove()},1050);
-        },n*70);
-      })(i);
-    });
-  }
-  if(maybe){
-    var dodges=['Sochungi... 💭','Pakka? 🥺','Ek coffee to banti hai ☕','Vaishnavi pleaseee 💗','Dekho, button bhaag raha hai 😅'];
-    var di=0;
-    function dodge(){
-      di++;
-      maybe.textContent=dodges[Math.min(di,dodges.length-1)];
-      maybe.style.transform='translate('+(Math.random()*180-90)+'px,'+(Math.random()*70-35)+'px) rotate('+(Math.random()*10-5)+'deg)';
-      if(di>=4)msg.textContent='Lagta hai "Sochungi" wala button sharma raha hai... jaise main tumhare saamne 😅💗';
-    }
-    maybe.addEventListener('mouseenter',dodge);
-    maybe.addEventListener('click',dodge);
-    maybe.addEventListener('touchstart',function(){dodge()},{passive:true});
-  }
 })();
 </script>
 <style>
@@ -496,7 +476,7 @@ h2{letter-spacing:.01em}
 
   /* cursor glow following pointer on cards */
   document.querySelectorAll('.why-card,.reason-card,.song-card').forEach(function(card){
-    card.addEventListener('pointermove',function(e){
+    card.addEventListener('pointermove-disabled',function(e){
       var r=card.getBoundingClientRect();
       card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
       card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
@@ -509,45 +489,62 @@ h2{letter-spacing:.01em}
 })();
 </script>
 
+
+
 <script>
 (function(){
-  var no=document.getElementById('noBtn'), yes=document.getElementById('yesBtn'), msg=document.getElementById('askMsg');
-  if(!no||!yes) return;
-  var lines=[
-    'Nahi? 🥺','Pakka nahi? Ek baar aur soch lo...','Vaishnavi pleaseee 💗',
-    'Coffee to sirf ek hai, promise! ☕','Dekho, "Nahi" wala button bhaag raha hai 😅',
-    'Button thak gaya... ab to Haan hi bacha hai 💗'
-  ];
-  var clicks=0, yesScale=1;
-  function onNoAttempt(e){
-    try{ if(e && e.preventDefault) e.preventDefault(); }catch(_){}
-    clicks++;
-    no.textContent = lines[Math.min(clicks, lines.length-1)];
-    // run away
-    no.style.transform='translate('+(Math.random()*200-100)+'px,'+(Math.random()*80-40)+'px) rotate('+(Math.random()*12-6)+'deg)';
-    // make Yes bigger each time — cute pressure 😄
-    yesScale = Math.min(yesScale*1.18, 1.9);
-    yes.style.transform='scale('+yesScale+')';
-    if(clicks===2) msg.textContent='Arey, "Nahi" dabane ja rahi ho? Ek coffee hai bas, pleaseee 🥺💗';
-    if(clicks===4) msg.textContent='Vaishnavi... button to bhaag gaya, dil to yahin hai tumhare liye 💗';
-    if(clicks>=6){
-      // finally accept, no hard feelings
-      no.style.transform='none';
-      no.textContent='Theek hai, koi baat nahi 💛';
-      msg.textContent='Theek hai Vaishnavi, bilkul koi pressure nahi. Tumhari khushi hi sabse pehle hai. Dost to hum hamesha rahenge 💛 Aur agar kabhi mann badle, main yahin hoon.';
-      if(typeof flowerBurst==='function') setTimeout(flowerBurst, 250);
-      no.disabled=true; no.style.opacity='.75'; no.style.cursor='default';
-      // stop dodging after accept
-      no.removeEventListener('mouseenter', onNoAttempt);
-      no.removeEventListener('click', onNoAttempt);
-      no.removeEventListener('touchstart', onNoAttempt);
-    }
+  var yes=document.getElementById('yesBtn'), maybe=document.getElementById('maybeBtn'), no=document.getElementById('noBtn'), msg=document.getElementById('askMsg');
+  if(!yes||!msg) return;
+  var lastYes=0,lastMaybe=0,lastNo=0,noTries=0;
+  function hearts(n){
+    for(var i=0;i<n;i++)(function(k){
+      setTimeout(function(){
+        try{
+          var h=document.createElement('span');h.className='burst-heart';h.textContent=['💗','🌸','💖'][k%3];
+          h.style.left=(window.innerWidth/2+(Math.random()*360-180))+'px';
+          h.style.top=(window.innerHeight/2+(Math.random()*180-90))+'px';
+          document.body.appendChild(h);setTimeout(function(){h.remove()},1050);
+        }catch(e){}
+      },k*80);
+    })(i);
   }
-  no.addEventListener('mouseenter', onNoAttempt);
-  no.addEventListener('click', onNoAttempt);
-  no.addEventListener('touchstart', onNoAttempt, {passive:true});
+  yes.addEventListener('click',function(){
+    var now=Date.now(); if(now-lastYes<800) return; lastYes=now;
+    msg.textContent='Yayyy! 💐 Vaishnavi, tumne haan bola... ye din main kabhi nahi bhoolunga. Coffee pakki! ☕💗';
+    yes.textContent='Haan! Pakka wala Haan 💗';
+    if(typeof flowerBurst==='function'){ try{flowerBurst();}catch(e){} }
+    hearts(12);
+  });
+  if(maybe){
+    var dodgeLines=['Sochungi... 💭','Pakka? 🥺','Ek coffee to banti hai ☕','Vaishnavi pleaseee 💗','Dekho, button bhaag raha hai 😅'];
+    var di=0;
+    maybe.addEventListener('click',function(){
+      var now=Date.now(); if(now-lastMaybe<700) return; lastMaybe=now;
+      di++;
+      maybe.textContent=dodgeLines[Math.min(di,dodgeLines.length-1)];
+      maybe.style.transform='scale(0.92)'; setTimeout(function(){maybe.style.transform='none'},180);
+      if(di>=4) msg.textContent='Lagta hai "Sochungi" wala button sharma raha hai... jaise main tumhare saamne 😅💗';
+    });
+  }
+  if(no){
+    var noLines=['Nahi 💔','Nahi? 🥺','Pakka nahi? Ek baar aur soch lo...','Vaishnavi pleaseee 💗','Coffee to sirf ek hai, promise! ☕','Dekho, button bhaag gaya 😅'];
+    no.addEventListener('click',function(){
+      var now=Date.now(); if(now-lastNo<700) return; lastNo=now;
+      noTries++;
+      if(noTries>=6){
+        no.textContent='Theek hai, koi baat nahi 💛';
+        no.disabled=true; no.style.opacity='.75'; no.style.transform='none';
+        msg.textContent='Theek hai Vaishnavi, bilkul koi pressure nahi. Tumhari khushi hi sabse pehle hai. Dost to hum hamesha rahenge 💛 Aur agar kabhi mann badle, main yahin hoon.';
+        if(typeof flowerBurst==='function'){ try{flowerBurst();}catch(e){} }
+        return;
+      }
+      no.textContent=noLines[noTries];
+      no.style.transform='scale(0.92)'; setTimeout(function(){no.style.transform='none'},180);
+      if(noTries===2) msg.textContent='Arey, "Nahi" dabane ja rahi ho? Ek coffee hai bas, pleaseee 🥺💗';
+      if(noTries===4) msg.textContent='Vaishnavi... button to bhaag gaya, dil to yahin hai tumhare liye 💗';
+    });
+  }
 })();
 </script>
-
 </body>
 </html>
