@@ -140,6 +140,15 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
+<section class="ask section" id="ask">
+  <h2>Ek chhoti si baat...</h2>
+  <p>Vaishnavi, maine itna sab isliye likha kyunki tum sach mein bahut special ho mere liye. To kya tum mere saath ek coffee peene chalogi? Sirf baat karne, dheere-dheere ek dusre ko jaanne ke liye. Koi pressure nahi, pakka wala promise. 💗</p>
+  <div class="ask-btns">
+    <button class="btn-yes" id="yesBtn" type="button">Haan, coffee chalte hain ☕</button>
+    <button class="btn-maybe" id="maybeBtn" type="button">Sochungi... 💭</button>
+  </div>
+  <div id="askMsg" role="status"></div>
+</section>
 <section class="final">
 <div>
 <h2>Vaishnavi, I like you — to the moon and back.</h2>
@@ -289,6 +298,136 @@ body{background:linear-gradient(180deg,#2b0000,#3d0000 30%,#4a0e18 60%,#3d0000);
     }
   });
   var h1 = document.querySelector('.hero h1'); if (h1) h1.classList.add('glow');
+})();
+</script>
+<style>
+/* ===== MORE ROMANTIC + INTERACTIVE + AESTHETIC ===== */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(circle at 15% 10%, rgba(255,105,135,.28), transparent 34%),
+  radial-gradient(circle at 85% 25%, rgba(255,170,190,.20), transparent 36%),
+  radial-gradient(circle at 50% 90%, rgba(180,30,70,.32), transparent 45%);
+ animation:aurora 14s ease-in-out infinite alternate;}
+@keyframes aurora{from{filter:brightness(.9) saturate(1.05)}to{filter:brightness(1.18) saturate(1.3)}}
+section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
+#romanceCanvas{position:fixed;inset:0;z-index:3;pointer-events:none}
+.hero h1{background:linear-gradient(120deg,#fff7ee,#ffd6e0,#ff8fab,#fff7ee);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:220% center}}
+.polaroid{cursor:grab;touch-action:none;user-select:none}
+.polaroid:active{cursor:grabbing}
+.why-card,.reason-card,.song-card{cursor:pointer}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{40%{transform:scale(1.06) rotate(-1deg)}}
+.sparkle{position:fixed;z-index:9998;pointer-events:none;font-size:16px;color:#ffb3c6;animation:sparkleFly .9s ease-out forwards}
+@keyframes sparkleFly{to{transform:translateY(-46px) scale(.2) rotate(40deg);opacity:0}}
+.burst-heart{position:fixed;z-index:9999;pointer-events:none;font-size:20px;animation:heartPop 1s ease-out forwards}
+@keyframes heartPop{to{transform:translateY(-70px) scale(1.5) rotate(12deg);opacity:0}}
+.tap-hint{display:inline-block;margin-top:1.2rem;padding:.5rem 1.1rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);font-size:.85rem;letter-spacing:.04em}
+.ask{background:radial-gradient(circle at 50% 35%,rgba(165,20,60,.5),rgba(61,0,0,.95) 75%);padding:7rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.ask h2{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(2.3rem,6vw,4rem);color:#fdf1e3}
+.ask p{color:rgba(255,247,238,.85);max-width:34em;margin:1rem auto 2.2rem;line-height:1.75}
+.ask-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;min-height:64px}
+.btn-yes{background:#fff7ee;color:#7a0d0d;border:0;border-radius:999px;padding:1rem 2rem;font:700 1.05rem Poppins,sans-serif;cursor:pointer;box-shadow:0 18px 40px rgba(255,105,135,.45);transition:transform .25s ease}
+.btn-yes:hover{transform:scale(1.08)}
+.btn-maybe{background:transparent;color:#fff7ee;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:1rem 1.8rem;font:600 1rem Poppins,sans-serif;cursor:pointer;transition:transform .3s ease}
+#askMsg{font-family:Caveat,cursive;font-size:1.8rem;color:#ffb3c6;min-height:1.6em;margin-top:1.6rem}
+.letter-card{position:relative}
+.letter-card::before{content:"";position:absolute;inset:0;border-radius:28px;padding:1.5px;background:linear-gradient(140deg,rgba(255,179,198,.8),rgba(255,255,255,.08),rgba(255,93,143,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+</style>
+<canvas id="romanceCanvas" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  /* --- floating hearts & sparkles canvas --- */
+  var canvas=document.getElementById('romanceCanvas'),ctx=canvas.getContext('2d'),W,H,parts=[];
+  function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+  resize();addEventListener('resize',resize);
+  var icons=['♥','❤','✿','✨'];
+  for(var i=0;i<38;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:10+Math.random()*20,v:.25+Math.random()*.7,drift:Math.random()*6.28,icon:icons[i%icons.length],a:.25+Math.random()*.5});
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(function(p){
+      p.y-=p.v;p.drift+=.015;p.x+=Math.sin(p.drift)*.4;
+      if(p.y<-30){p.y=H+30;p.x=Math.random()*W}
+      ctx.globalAlpha=p.a;ctx.fillStyle='#ff8fab';ctx.font=p.s+'px serif';ctx.fillText(p.icon,p.x,p.y);
+    });
+    ctx.globalAlpha=1;requestAnimationFrame(loop);
+  })();
+
+  /* --- sparkle trail under finger / mouse --- */
+  var last=0;
+  addEventListener('pointermove',function(e){
+    var now=Date.now(); if(now-last<55)return; last=now;
+    var s=document.createElement('span');s.className='sparkle';s.textContent=['✨','♥','✿'][Math.random()*3|0];
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
+    setTimeout(function(){s.remove()},950);
+  },{passive:true});
+
+  /* --- tap / click anywhere = little hearts burst --- */
+  addEventListener('pointerdown',function(e){
+    if(e.target.closest('iframe'))return;
+    for(var i=0;i<6;i++){
+      var h=document.createElement('span');h.className='burst-heart';h.textContent=['💗','🌸','♥','✨'][i%4];
+      h.style.left=(e.clientX+(Math.random()*70-35))+'px';h.style.top=(e.clientY+(Math.random()*30-15))+'px';
+      document.body.appendChild(h);setTimeout(function(el){return function(){el.remove()}}(h),1050);
+    }
+  });
+
+  /* --- draggable polaroids --- */
+  document.querySelectorAll('.polaroid').forEach(function(card){
+    card.addEventListener('pointerdown',function(e){
+      card.setPointerCapture&&card.setPointerCapture(e.pointerId);
+      var r=card.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;
+      card.style.zIndex=20;card.style.animation='none';
+      function move(ev){
+        var hero=card.offsetParent.getBoundingClientRect();
+        card.style.left=Math.min(Math.max(ev.clientX-hero.left-ox,-20),hero.width-r.width+20)+'px';
+        card.style.top=Math.min(Math.max(ev.clientY-hero.top-oy,-10),hero.height-r.height+10)+'px';
+        card.style.right='auto';card.style.bottom='auto';
+      }
+      function up(){removeEventListener('pointermove',move);removeEventListener('pointerup',up)}
+      addEventListener('pointermove',move);addEventListener('pointerup',up);
+    });
+  });
+
+  /* --- reason / why cards pop on tap --- */
+  document.querySelectorAll('.why-card,.reason-card,.song-card').forEach(function(c){
+    c.addEventListener('click',function(){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')});
+  });
+
+  /* --- hero hint --- */
+  var hint=document.createElement('div');hint.className='tap-hint';hint.textContent='💗 Polaroids ko drag kar sakti ho • Kahin bhi tap karo, hearts milenge';
+  var hi=document.querySelector('.hero-inner'); if(hi)hi.appendChild(hint);
+
+  /* --- interactive ending question --- */
+  var yes=document.getElementById('yesBtn'),maybe=document.getElementById('maybeBtn'),msg=document.getElementById('askMsg');
+  if(yes){
+    yes.addEventListener('click',function(){
+      if(typeof flowerBurst==='function')flowerBurst();
+      msg.textContent='Yayyy! 💐 Vaishnavi, tumne haan bola... ye din main kabhi nahi bhoolunga. Coffee pakki! ☕💗';
+      yes.textContent='Haan! Pakka wala Haan 💗';
+      for(var i=0;i<24;i++)(function(n){
+        setTimeout(function(){
+          var h=document.createElement('span');h.className='burst-heart';h.textContent=['💗','🌸','💖'][n%3];
+          h.style.left=(innerWidth/2+(Math.random()*400-200))+'px';h.style.top=(innerHeight/2+(Math.random()*200-100))+'px';
+          document.body.appendChild(h);setTimeout(function(){h.remove()},1050);
+        },n*70);
+      })(i);
+    });
+  }
+  if(maybe){
+    var dodges=['Sochungi... 💭','Pakka? 🥺','Ek coffee to banti hai ☕','Vaishnavi pleaseee 💗','Dekho, button bhaag raha hai 😅'];
+    var di=0;
+    function dodge(){
+      di++;
+      maybe.textContent=dodges[Math.min(di,dodges.length-1)];
+      maybe.style.transform='translate('+(Math.random()*180-90)+'px,'+(Math.random()*70-35)+'px) rotate('+(Math.random()*10-5)+'deg)';
+      if(di>=4)msg.textContent='Lagta hai "Sochungi" wala button sharma raha hai... jaise main tumhare saamne 😅💗';
+    }
+    maybe.addEventListener('mouseenter',dodge);
+    maybe.addEventListener('click',dodge);
+    maybe.addEventListener('touchstart',function(e){e.preventDefault();dodge()},{passive:false});
+  }
 })();
 </script>
 </body>
