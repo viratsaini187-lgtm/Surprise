@@ -160,16 +160,81 @@ body.locked{overflow:hidden}
 <p style="font-family:Caveat,cursive;font-size:1.6rem;color:#ffb3c6">Forever and always, tumhara — jo tumhe bahut pasand karta hai</p>
 </div>
 </section>
-<section class="ask section" id="ask">
+
+<style>
+/* --- coffee question (rebuilt) --- */
+.ask2{position:relative;overflow:hidden;text-align:center;padding:7rem 1.5rem 9rem;background:radial-gradient(circle at 50% 35%,rgba(165,20,60,.55),rgba(61,0,0,.96) 75%)}
+.ask2 h2{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(2.2rem,6vw,3.8rem);color:#fdf1e3;margin:0 0 1rem}
+.ask2 .ask-text{color:rgba(255,247,238,.88);max-width:36em;margin:0 auto 2.4rem;line-height:1.8}
+.ask2-btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center}
+.ask2-btns button{font-family:Poppins,sans-serif;border-radius:999px;padding:1rem 1.9rem;font-size:1rem;cursor:pointer;transition:transform .2s ease,opacity .2s ease}
+.btn2-yes{background:#fff7ee;color:#7a0d0d;border:0;font-weight:700;box-shadow:0 18px 40px rgba(255,105,135,.45)}
+.btn2-yes:hover{transform:scale(1.06)}
+.btn2-soft{background:transparent;color:#fff7ee;border:1px solid rgba(255,255,255,.45);font-weight:600}
+.btn2-no{background:transparent;color:rgba(255,247,238,.85);border:1px solid rgba(255,255,255,.28);font-weight:600}
+#ask2Msg{font-family:Caveat,cursive;font-size:1.7rem;color:#ffb3c6;min-height:1.6em;margin-top:1.8rem;line-height:1.4}
+@media(max-width:560px){.ask2-btns{flex-direction:column}.ask2-btns button{width:100%;max-width:320px}}
+</style>
+<section class="ask2 section" id="ask2">
   <h2>Ek chhoti si baat...</h2>
-  <p>Vaishnavi, maine itna sab isliye likha kyunki tum sach mein bahut special ho mere liye. To kya tum mere saath ek coffee peene chalogi? Sirf baat karne, dheere-dheere ek dusre ko jaanne ke liye. Koi pressure nahi, pakka wala promise. 💗</p>
-  <div class="ask-btns">
-    <button class="btn-yes" id="yesBtn" type="button">Haan, coffee chalte hain ☕</button>
-    <button class="btn-maybe" id="maybeBtn" type="button">Sochungi... 💭</button>
-    <button class="btn-no" id="noBtn" type="button">Nahi 💔</button>
+  <p class="ask-text">Vaishnavi, maine itna sab isliye likha kyunki tum sach mein bahut special ho mere liye. To kya tum mere saath ek coffee peene chalogi? Sirf baat karne, dheere-dheere ek dusre ko jaanne ke liye. Koi pressure nahi, pakka wala promise. 💗</p>
+  <div class="ask2-btns">
+    <button class="btn2-yes" id="ask2Yes" type="button">Haan, coffee chalte hain ☕</button>
+    <button class="btn2-soft" id="ask2Maybe" type="button">Sochungi... 💭</button>
+    <button class="btn2-no" id="ask2No" type="button">Nahi 💔</button>
   </div>
-  <div id="askMsg" role="status"></div>
+  <div id="ask2Msg" role="status"></div>
 </section>
+<script>
+(function(){
+  var yes=document.getElementById('ask2Yes'), maybe=document.getElementById('ask2Maybe'), no=document.getElementById('ask2No'), msg=document.getElementById('ask2Msg');
+  if(!yes||!msg) return;
+  var yesAt=0, maybeAt=0, noAt=0, noTries=0, maybeTries=0;
+  function hearts(n){
+    for(var i=0;i<n;i++)(function(k){
+      setTimeout(function(){
+        try{
+          var h=document.createElement('span');h.className='burst-heart';h.textContent=['💗','🌸','💖'][k%3];
+          h.style.left=(window.innerWidth/2+(Math.random()*360-180))+'px';
+          h.style.top=(window.innerHeight/2+(Math.random()*180-90))+'px';
+          document.body.appendChild(h);setTimeout(function(){h.remove()},1050);
+        }catch(e){}
+      },k*80);
+    })(i);
+  }
+  yes.addEventListener('click',function(){
+    var now=Date.now(); if(now-yesAt<800) return; yesAt=now;
+    msg.textContent='Yayyy! 💐 Vaishnavi, tumne haan bola... ye din main kabhi nahi bhoolunga. Coffee pakki! ☕💗';
+    yes.textContent='Haan! Pakka wala Haan 💗';
+    if(typeof flowerBurst==='function'){ try{flowerBurst();}catch(e){} }
+    hearts(12);
+  });
+  if(maybe){
+    var maybeLines=['Sochungi... 💭','Pakka? 🥺','Ek coffee to banti hai ☕','Vaishnavi pleaseee 💗','Dekho, button sharma raha hai 😅'];
+    maybe.addEventListener('click',function(){
+      var now=Date.now(); if(now-maybeAt<700) return; maybeAt=now;
+      maybeTries++;
+      maybe.textContent=maybeLines[Math.min(maybeTries,maybeLines.length-1)];
+      if(maybeTries>=4) msg.textContent='Lagta hai "Sochungi" wala button sharma raha hai... jaise main tumhare saamne 😅💗';
+    });
+  }
+  if(no){
+    var noLines=['Nahi 💔','Nahi? 🥺','Pakka nahi? Ek baar aur soch lo...','Vaishnavi pleaseee 💗','Coffee to sirf ek hai, promise! ☕','Theek hai, koi baat nahi 💛'];
+    no.addEventListener('click',function(){
+      var now=Date.now(); if(now-noAt<700) return; noAt=now;
+      noTries++;
+      no.textContent=noLines[Math.min(noTries,noLines.length-1)];
+      if(noTries===2) msg.textContent='Arey, "Nahi" dabane ja rahi ho? Ek coffee hai bas, pleaseee 🥺💗';
+      if(noTries===4) msg.textContent='Vaishnavi... dil to yahin hai tumhare liye 💗';
+      if(noTries>=5){
+        no.disabled=true; no.style.opacity='.75'; no.style.cursor='default';
+        msg.textContent='Theek hai Vaishnavi, bilkul koi pressure nahi. Tumhari khushi hi sabse pehle hai. Dost to hum hamesha rahenge 💛 Aur agar kabhi mann badle, main yahin hoon.';
+        if(typeof flowerBurst==='function'){ try{flowerBurst();}catch(e){} }
+      }
+    });
+  }
+})();
+</script>
 <button id="toTop" type="button">🌸 Go to the start</button>
 <script>
 var letter = "My Dearest Vaishnavi,\n\nVaishnavi, main kabse kuch kehna chahta tha, par samne aake bol hi nahi pata. Isliye ye page bana diya — taaki kam se kam tumhe pata chal jaye ki mere dil mein kya hai.\n\nJab bhi tumse baat hoti hai, mera din sach mein achha ho jata hai. Tum hass do to saari tension khatam. Kabhi-kabhi toh bas tumhe dekh ke hi khush ho jata hoon, bina kisi wajah ke.\n\nMain koi bada wala love letter nahi likh raha. Bas itna sach hai — tum mujhe bahut pasand ho. Jaise ho, waise hi. Tumhari smile, tumhari baatein, tumhara nature... sab kuch.\n\nAgar tumhe bhi kabhi aisa feel ho, to bata dena. Aur agar nahi, to bhi koi pressure bilkul nahi hai. Main bas chahta tha tumhe sach pata ho, bas.\n\nForever and always yours,\nWith all my love";
@@ -491,60 +556,6 @@ h2{letter-spacing:.01em}
 
 
 
-<script>
-(function(){
-  var yes=document.getElementById('yesBtn'), maybe=document.getElementById('maybeBtn'), no=document.getElementById('noBtn'), msg=document.getElementById('askMsg');
-  if(!yes||!msg) return;
-  var lastYes=0,lastMaybe=0,lastNo=0,noTries=0;
-  function hearts(n){
-    for(var i=0;i<n;i++)(function(k){
-      setTimeout(function(){
-        try{
-          var h=document.createElement('span');h.className='burst-heart';h.textContent=['💗','🌸','💖'][k%3];
-          h.style.left=(window.innerWidth/2+(Math.random()*360-180))+'px';
-          h.style.top=(window.innerHeight/2+(Math.random()*180-90))+'px';
-          document.body.appendChild(h);setTimeout(function(){h.remove()},1050);
-        }catch(e){}
-      },k*80);
-    })(i);
-  }
-  yes.addEventListener('click',function(){
-    var now=Date.now(); if(now-lastYes<800) return; lastYes=now;
-    msg.textContent='Yayyy! 💐 Vaishnavi, tumne haan bola... ye din main kabhi nahi bhoolunga. Coffee pakki! ☕💗';
-    yes.textContent='Haan! Pakka wala Haan 💗';
-    if(typeof flowerBurst==='function'){ try{flowerBurst();}catch(e){} }
-    hearts(12);
-  });
-  if(maybe){
-    var dodgeLines=['Sochungi... 💭','Pakka? 🥺','Ek coffee to banti hai ☕','Vaishnavi pleaseee 💗','Dekho, button bhaag raha hai 😅'];
-    var di=0;
-    maybe.addEventListener('click',function(){
-      var now=Date.now(); if(now-lastMaybe<700) return; lastMaybe=now;
-      di++;
-      maybe.textContent=dodgeLines[Math.min(di,dodgeLines.length-1)];
-      maybe.style.transform='scale(0.92)'; setTimeout(function(){maybe.style.transform='none'},180);
-      if(di>=4) msg.textContent='Lagta hai "Sochungi" wala button sharma raha hai... jaise main tumhare saamne 😅💗';
-    });
-  }
-  if(no){
-    var noLines=['Nahi 💔','Nahi? 🥺','Pakka nahi? Ek baar aur soch lo...','Vaishnavi pleaseee 💗','Coffee to sirf ek hai, promise! ☕','Dekho, button bhaag gaya 😅'];
-    no.addEventListener('click',function(){
-      var now=Date.now(); if(now-lastNo<700) return; lastNo=now;
-      noTries++;
-      if(noTries>=6){
-        no.textContent='Theek hai, koi baat nahi 💛';
-        no.disabled=true; no.style.opacity='.75'; no.style.transform='none';
-        msg.textContent='Theek hai Vaishnavi, bilkul koi pressure nahi. Tumhari khushi hi sabse pehle hai. Dost to hum hamesha rahenge 💛 Aur agar kabhi mann badle, main yahin hoon.';
-        if(typeof flowerBurst==='function'){ try{flowerBurst();}catch(e){} }
-        return;
-      }
-      no.textContent=noLines[noTries];
-      no.style.transform='scale(0.92)'; setTimeout(function(){no.style.transform='none'},180);
-      if(noTries===2) msg.textContent='Arey, "Nahi" dabane ja rahi ho? Ek coffee hai bas, pleaseee 🥺💗';
-      if(noTries===4) msg.textContent='Vaishnavi... button to bhaag gaya, dil to yahin hai tumhare liye 💗';
-    });
-  }
-})();
-</script>
+
 </body>
 </html>
