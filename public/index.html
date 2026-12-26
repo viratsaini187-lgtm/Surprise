@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Vaishnavi — A Little Something For You</title>
+<meta name="description" content="Ek chhota sa page, sirf tumhare liye, Vaishnavi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#3d0000;color:#fff7ee;font-family:Poppins,system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:"Dancing Script",cursive;font-weight:700;margin:0;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 25% 20%,#7a0d0d 0%,#3d0000 55%,#220000 100%);text-align:center;padding:6rem 1.5rem}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(61,0,0,.2) 0%,rgba(61,0,0,.05) 45%,rgba(61,0,0,.6) 100%);pointer-events:none}
+.polaroid{position:absolute;width:clamp(96px,13vw,172px);background:#fff7ee;padding:8px 8px 22px;border-radius:4px;transform:rotate(var(--rot));box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:1;margin:0;animation:float 6s ease-in-out infinite}
+.polaroid .ph{aspect-ratio:1/1.05;display:flex;align-items:center;justify-content:center;font-size:clamp(2rem,5vw,3.4rem)}
+.polaroid figcaption{font-family:Caveat,cursive;color:#5b1220;font-size:1.15rem;margin-top:4px;text-align:center}
+.p2{animation-delay:.7s}.p3{animation-delay:1.2s}.p4{animation-delay:.4s}.p5{animation-delay:1.6s}.p6{animation-delay:.9s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hero-inner{position:relative;z-index:2;max-width:780px}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;color:rgba(255,255,255,.7)}
+.hero h1{font-size:clamp(2.8rem,8vw,6.2rem);line-height:1.05;margin:1rem 0}
+.hero p{max-width:34em;margin:0 auto;color:rgba(255,247,238,.85);line-height:1.7}
+.scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:rgba(255,255,255,.7);text-align:center}
+.scroll span{display:block;font-size:1.2rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.letter{background:radial-gradient(circle at 50% 40%,rgba(122,13,13,.55),rgba(61,0,0,.9) 70%);padding:7rem 1.5rem}
+.letter-card{max-width:760px;margin:0 auto;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(2rem,6vw,3.5rem);backdrop-filter:blur(6px);box-shadow:0 25px 60px rgba(0,0,0,.4)}
+.letter h2{font-family:"Playfair Display",serif;font-style:italic;text-align:center;font-size:clamp(2rem,5vw,3rem);color:#fdf1e3}
+#typed{font-family:Caveat,cursive;font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.55;color:#fff7ee;white-space:pre-line;min-height:340px;margin-top:2rem}
+.caret{display:inline-block;width:2px;height:1em;background:#ffb3c6;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.keep{text-align:center;letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:rgba(255,255,255,.6);margin-top:2.5rem}
+.songs{padding:7rem 1.5rem;background:radial-gradient(circle at 50% 20%,rgba(122,13,13,.6),rgba(61,0,0,.9) 65%)}
+.songs h2{font-family:"Playfair Display",serif;font-style:italic;text-align:center;font-size:clamp(2.2rem,6vw,3.8rem);color:#fdf1e3}
+.sub{text-align:center;color:rgba(255,255,255,.75);font-style:italic;font-family:"Playfair Display",serif;margin:.6rem 0 3rem}
+.grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:2rem}
+.song-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:1.2rem;backdrop-filter:blur(10px)}
+.song-card h3{margin:.2rem 0 .15rem;font-family:"Playfair Display",serif}
+.artist{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);margin:0}
+.note{color:rgba(255,247,238,.75);font-size:.95rem;line-height:1.55;margin:.7rem 0 1rem}
+.song-card iframe{border:0;border-radius:12px;width:100%}
+.final{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem;background:radial-gradient(circle at 50% 50%,rgba(61,0,0,.25),rgba(34,0,0,.92) 75%),#3d0000}
+.final h2{font-size:clamp(2.6rem,8vw,5.5rem);max-width:900px}
+.final p{max-width:36em;margin:1.5rem auto 0;line-height:1.8;color:rgba(255,247,238,.85)}
+#toTop{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;background:rgba(255,255,255,.95);color:#7a0d0d;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.9rem 1.4rem;font:600 .95rem Poppins,sans-serif;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.petal{position:fixed;z-index:999;pointer-events:none;font-size:1.4rem;color:#ffb3c6}
+@media(max-width:640px){.p5,.p6{display:none}}
+
+.lock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:radial-gradient(circle at 50% 35%,#7a0d0d 0%,#3d0000 55%,#220000 100%);text-align:center;transition:opacity .6s ease,visibility .6s}
+.lock.gone{opacity:0;visibility:hidden}
+.lock-card{max-width:420px;width:100%}
+.lock h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05}
+.lock p{color:rgba(255,247,238,.85);line-height:1.7}
+.lock form{display:flex;gap:.6rem;margin-top:1.4rem}
+.lock input{flex:1;min-width:0;padding:.9rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff7ee;font:500 1rem Poppins,sans-serif;text-align:center;outline:none}
+.lock input::placeholder{color:rgba(255,247,238,.55)}
+.lock button{background:#fff7ee;color:#7a0d0d;border:0;border-radius:999px;padding:.9rem 1.4rem;font:600 1rem Poppins,sans-serif;cursor:pointer}
+.lock .hint{font-size:.85rem;color:rgba(255,255,255,.65);margin-top:1rem}
+.lock .err{color:#ffb3c6;font-size:.95rem;min-height:1.4em;margin-top:.6rem}
+.lock.shake{animation:shake .45s ease}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+body.locked{overflow:hidden}
+
+#flower-burst{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}
+#flower-burst span{position:absolute;line-height:1;will-change:transform,opacity}
+</style>
+</head>
+<body class="locked">
+<div class="lock" id="lock">
+  <div class="lock-card">
+    <p class="eyebrow">A little something for you</p>
+    <h1>Vaishnavi, ek chhota sa surprise hai...</h1>
+    <p>Ye page sirf ek khaas insaan ke liye bana hai.<br>Aage badhne ke liye password daalo.</p>
+    <form id="lockForm" autocomplete="off">
+      <input id="lockInput" type="password" placeholder="Password daalo" aria-label="Password" autocomplete="off">
+      <button type="submit">Kholo</button>
+    </form>
+    <p class="err" id="lockErr" role="alert"></p>
+    <p class="hint">Hint: 6 zero &mdash; 000000</p>
+  </div>
+</div>
+
+<section class="hero" id="top">
+<figure class="polaroid p1" style="left:3%;top:6%;--rot:-8deg"><div class="ph" style="background:linear-gradient(160deg,#ffb3c6,#ff5d8f)"><span>🌸</span></div><figcaption>your smile</figcaption></figure>
+<figure class="polaroid p2" style="left:82%;top:10%;--rot:7deg"><div class="ph" style="background:linear-gradient(160deg,#ffd6a5,#ff8fa3)"><span>✨</span></div><figcaption>your laugh</figcaption></figure>
+<figure class="polaroid p3" style="left:6%;top:68%;--rot:6deg"><div class="ph" style="background:linear-gradient(160deg,#ffc2d1,#a4133c)"><span>💗</span></div><figcaption>your kindness</figcaption></figure>
+<figure class="polaroid p4" style="left:84%;top:66%;--rot:-6deg"><div class="ph" style="background:linear-gradient(160deg,#cdb4db,#ff8fab)"><span>⭐</span></div><figcaption>your eyes</figcaption></figure>
+<figure class="polaroid p5" style="left:16%;top:18%;--rot:-4deg"><div class="ph" style="background:linear-gradient(160deg,#ffb4a2,#e5989b)"><span>🌷</span></div><figcaption>bas tum</figcaption></figure>
+<figure class="polaroid p6" style="left:74%;top:20%;--rot:5deg"><div class="ph" style="background:linear-gradient(160deg,#ffe5d9,#ffb3c6)"><span>💛</span></div><figcaption>Vaishnavi</figcaption></figure>
+<div class="hero-inner">
+<p class="eyebrow">A little something for you</p>
+<h1>Vaishnavi, kuch kehna tha...</h1>
+<p>Pata nahi seedha bol paunga ya nahi, isliye ye chhota sa page bana diya. Neeche scroll karo — jo bolna tha, sab yahin likh diya hai. Sirf tumhare liye.</p>
+</div>
+<div class="scroll">Scroll<span>↓</span></div>
+</section>
+<section class="letter">
+<div class="letter-card">
+<h2>A letter for you</h2>
+<div id="typed"></div>
+<p class="keep">Keep scrolling</p>
+</div>
+</section>
+
+<section class="why section">
+  <h2>Why Vaishnavi?</h2>
+  <p class="sub">Tumhare baare mein kuch baatein, jo main roz feel karta hoon...</p>
+  <div class="why-grid">
+    <article class="why-card"><div class="ic">🌸</div><h3>Tumhari Smile</h3><p>Tum jab hass ti ho, mera pura din ban jata hai. Shayad tumhe pata bhi nahi, par tumhari ek smile meri sabse badi khushi hai.</p></article>
+    <article class="why-card"><div class="ic">💗</div><h3>Tumhara Dil</h3><p>Tum jis tarah sabki care karti ho, sabko samajhti ho — ye tumhari sabse khoobsurat baat hai. Isi liye tum itni special ho.</p></article>
+    <article class="why-card"><div class="ic">✨</div><h3>Tumhari Baatein</h3><p>Tumse baat karne ka mann roz karta hai. Chhoti si baat bhi tumse ho, to din achha lagta hai. Tumhare saath time kab beet jata hai, pata hi nahi chalta.</p></article>
+    <article class="why-card"><div class="ic">🌷</div><h3>Bas Tum</h3><p>Koi khaas wajah nahi hai, Vaishnavi. Tum ho — aur tum mujhe bahut, bahut pasand ho. Bas itni si baat hai, aur yehi sabse badi baat hai.</p></article>
+  </div>
+</section>
+
+<section class="songs">
+<h2>Our Top Songs</h2>
+<p class="sub">the soundtrack of us — Hindi gaane, jo sunte hi tum yaad aati ho</p>
+<div class="grid">
+<article class="song-card"><h3>Tum Hi Ho</h3><p class="artist">Arijit Singh</p><p class="note">Ye gaana sunte hi bas tum yaad aati ho.</p><iframe title="Spotify player Tum Hi Ho" src="https://open.spotify.com/embed/track/56zZ48jdyY2oDXHVnwg5Di?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></article>
+<article class="song-card"><h3>Heeriye</h3><p class="artist">Jasleen Royal, Arijit Singh</p><p class="note">Heeriye... jab tum saamne hoti ho, gaana apne aap baj uthta hai dil mein.</p><iframe title="Spotify player Heeriye" src="https://open.spotify.com/embed/track/5PUXKVVVQ74C3gl5vKy9Li?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></article>
+<article class="song-card"><h3>Apna Bana Le</h3><p class="artist">Sachin-Jigar, Arijit Singh</p><p class="note">Tu chahe to apna bana le... bas yahi dua hai meri, Vaishnavi.</p><iframe title="Spotify player Apna Bana Le" src="https://open.spotify.com/embed/track/5bQ6oDLqvw8tywmnSmwEyL?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></article>
+<article class="song-card"><h3>Chaleya</h3><p class="artist">Arijit Singh, Shilpa Rao</p><p class="note">Chaleya... tumhare saath har chhota moment bhi special lagta hai.</p><iframe title="Spotify player Chaleya" src="https://open.spotify.com/embed/track/1VnzgWibXFl7YXVz98Ba5c?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></article>
+<article class="song-card"><h3>Ve Kamleya</h3><p class="artist">Arijit Singh, Shreya Ghoshal</p><p class="note">Ve kamleya... tumhare liye ye dil pagal sa ho raha hai, sach mein.</p><iframe title="Spotify player Ve Kamleya" src="https://open.spotify.com/embed/track/5aJAFbBzZQQHiEElvWnkyl?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></article>
+<article class="song-card"><h3>Saiyaara</h3><p class="artist">Faheem Abdullah, Arslan Nizami, Tanishk Bagchi</p><p class="note">Saiyaara... naya gaana hai, par feelings purani wali hi hain tumhare liye.</p><iframe title="Spotify player Saiyaara" src="https://open.spotify.com/embed/track/1D35BJlymlh6OLD75WupSF?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></article>
+</div>
+</section>
+
+<section class="reasons section">
+  <h2>Reasons I Like You</h2>
+  <p class="sub">Agar tum kabhi poochho "kyun pasand ho tum mujhe?" — to ye raha jawab...</p>
+  <div class="reasons-grid">
+    <article class="reason-card"><div class="ic">☀️</div><h3>Your Smile</h3><p>Subah ki pehli dhoop jaisi — tumhari smile dekh ke din ki shuruaat achhi ho jati hai.</p></article>
+    <article class="reason-card"><div class="ic">🎵</div><h3>Your Laugh</h3><p>Tumhari hasi ki awaaz mere liye sabse pyaari dhun hai. Ek baar hass do, bas — saara mood theek.</p></article>
+    <article class="reason-card"><div class="ic">🤲</div><h3>Your Kindness</h3><p>Tum sabka khayal rakhti ho, bina kahe. Ye chhoti si baat tumhe sabse alag banati hai.</p></article>
+    <article class="reason-card"><div class="ic">🌙</div><h3>Your Presence</h3><p>Chahe hum kitni bhi door hon, tumhari yaad har raat mere saath hoti hai — jaise chaand paas ho.</p></article>
+    <article class="reason-card"><div class="ic">💬</div><h3>Your Words</h3><p>Tumhari baatein dil ko chhu jati hain. Tumse baat karke lagta hai, duniya thodi aur khoobsurat hai.</p></article>
+    <article class="reason-card"><div class="ic">💛</div><h3>Just You</h3><p>Vaishnavi, koi ek wajah nahi hai. Tumhara hona hi wajah hai — aur wahi kaafi hai.</p></article>
+  </div>
+</section>
+
+<section class="final">
+<div>
+<h2>Vaishnavi, I like you — to the moon and back.</h2>
+<p>Maine jo kehna tha, keh diya. Ab tumhari baari hai — jaldi nahi, bilkul aaram se soch ke jawab dena. Haan ho ya na ho, dost to hum rahenge hi. Bas ye yaad rakhna: tum kisi ko bahut pasand ho. Agar kabhi mann kare, ek coffee peete hain — bas baat karenge, dheere-dheere jaanenge ek dusre ko.</p>
+<p style="font-family:Caveat,cursive;font-size:1.6rem;color:#ffb3c6">Forever and always, tumhara — jo tumhe bahut pasand karta hai</p>
+</div>
+</section>
+<button id="toTop" type="button">🌸 Go to the start</button>
+<script>
+var letter = "My Dearest Vaishnavi,\n\nVaishnavi, main kabse kuch kehna chahta tha, par samne aake bol hi nahi pata. Isliye ye page bana diya — taaki kam se kam tumhe pata chal jaye ki mere dil mein kya hai.\n\nJab bhi tumse baat hoti hai, mera din sach mein achha ho jata hai. Tum hass do to saari tension khatam. Kabhi-kabhi toh bas tumhe dekh ke hi khush ho jata hoon, bina kisi wajah ke.\n\nMain koi bada wala love letter nahi likh raha. Bas itna sach hai — tum mujhe bahut pasand ho. Jaise ho, waise hi. Tumhari smile, tumhari baatein, tumhara nature... sab kuch.\n\nAgar tumhe bhi kabhi aisa feel ho, to bata dena. Aur agar nahi, to bhi koi pressure bilkul nahi hai. Main bas chahta tha tumhe sach pata ho, bas.\n\nForever and always yours,\nWith all my love";
+var box = document.getElementById('typed');
+var started = false;
+function typeLetter(){
+  if(started) return; started = true;
+  var i = 0;
+  var span = document.createElement('span'); span.className = 'caret';
+  box.textContent = ''; box.appendChild(span);
+  (function tick(){
+    if(i <= letter.length){
+      var ch = letter.charAt(i - 1);
+      if(i > 0) span.before(document.createTextNode(ch));
+      i++;
+      setTimeout(tick, ch === '\n' ? 260 : 18);
+    } else { span.remove(); }
+  })();
+}
+new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) typeLetter(); }); },{threshold:.25}).observe(box);
+document.getElementById('toTop').addEventListener('click', function(){
+  if (typeof flowerBurst === 'function') { flowerBurst(); }
+  var symbols = [];
+  for(var i=0;i<28;i++){
+    var p = document.createElement('div'); p.className='petal'; p.textContent = symbols[i % symbols.length];
+    p.style.left='50%'; p.style.top='50%'; document.body.appendChild(p);
+    var a = (Math.PI*2*i)/28, d = 140 + Math.random()*220;
+    var anim = p.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(calc(-50% + '+(Math.cos(a)*d)+'px), calc(-50% + '+(Math.sin(a)*d)+'px)) scale(1.1)',opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'});
+    (function(el){ anim.onfinish = function(){ el.remove(); }; })(p);
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+
+
+<script>
+function flowerBurst(){
+  var layer = document.createElement('div'); layer.id = 'flower-burst';
+  if (document.getElementById('flower-burst')) document.getElementById('flower-burst').remove();
+  document.body.appendChild(layer);
+  var flowers = ['\uD83C\uDF38','\uD83C\uDF3C','\uD83C\uDF3A','\u273F','\u2740','\uD83C\uDF37','\uD83D\uDCFF','\u2764\uFE0F'];
+  var N = 60, cx = window.innerWidth/2, cy = window.innerHeight/2;
+  var maxR = Math.hypot(window.innerWidth, window.innerHeight) * 0.55;
+  for (var i = 0; i < N; i++) (function(idx){
+    var el = document.createElement('span'); el.textContent = flowers[idx % flowers.length];
+    var angle = (Math.PI*2*idx)/N + (Math.random()-0.5)*0.35;
+    var dist = maxR * (0.55 + Math.random()*0.45);
+    var dx = Math.cos(angle)*dist, dy = Math.sin(angle)*dist;
+    var size = 18 + Math.random()*34;
+    el.style.cssText = 'left:'+cx+'px;top:'+cy+'px;font-size:'+size+'px;opacity:0;';
+    layer.appendChild(el);
+    var spin = Math.round(Math.random()*540-270);
+    var sc = (0.7 + Math.random()*0.6).toFixed(2);
+    el.animate([
+      {transform:'translate(-50%,-50%) scale(0.15) rotate(0deg)', opacity:0, offset:0},
+      {transform:'translate(-50%,-50%) scale(1) rotate('+spin+'deg)', opacity:1, offset:0.18},
+      {transform:'translate(calc(-50% + '+Math.round(dx)+'px), calc(-50% + '+Math.round(dy)+'px)) scale('+sc+') rotate('+spin+'deg)', opacity:0, offset:1}
+    ], {duration: 1300+Math.random()*900, delay: Math.random()*350, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'})
+    .onfinish = function(){ el.remove(); if(!layer.querySelector('span')) layer.remove(); };
+  })(i);
+  setTimeout(function(){ if(document.getElementById('flower-burst')) document.getElementById('flower-burst').remove(); }, 3400);
+}
+</script>
+<script>
+(function(){
+  var lock = document.getElementById('lock');
+  var form = document.getElementById('lockForm');
+  var input = document.getElementById('lockInput');
+  var err = document.getElementById('lockErr');
+  var PASSWORDS = ['000000','vaishnavi'];
+  function unlock(){
+    sessionStorage.setItem('vaishnavi-unlocked','1'); flowerBurst();
+    document.body.classList.remove('locked');
+    lock.classList.add('gone');
+    setTimeout(function(){ lock.remove(); }, 700);
+  }
+  if (sessionStorage.getItem('vaishnavi-unlocked') === '1') { unlock(); return; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (PASSWORDS.indexOf(input.value.trim().toLowerCase()) !== -1) {
+      err.textContent = '';
+      unlock();
+    } else {
+      err.textContent = 'Galat password... ek baar aur try karo.';
+      lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake');
+      input.select();
+    }
+  });
+  input.focus();
+})();
+</script>
+<style>
+/* --- extra romance --- */
+body{background:linear-gradient(180deg,#2b0000,#3d0000 30%,#4a0e18 60%,#3d0000);}
+.hero{background:radial-gradient(circle at 50% 35%,rgba(165,20,60,.55),transparent 60%),radial-gradient(circle at 25% 20%,#7a0d0d 0%,#3d0000 55%,#220000 100%);}
+.letter{background:radial-gradient(circle at 50% 40%,rgba(122,13,13,.55),rgba(61,0,0,.9) 70%);}
+.songs{background:radial-gradient(circle at 50% 20%,rgba(122,13,13,.6),rgba(61,0,0,.9) 65%);}
+.final{background:radial-gradient(circle at 50% 50%,rgba(61,0,0,.25),rgba(34,0,0,.92) 75%),#3d0000;}
+.glow{box-shadow:0 0 40px rgba(255,105,135,.45),0 0 90px rgba(255,105,135,.25);}
+.polaroid{transition:transform .35s ease, box-shadow .35s ease;}
+.polaroid:hover{transform:rotate(0deg) scale(1.07)!important;box-shadow:0 24px 55px rgba(255,105,135,.5);z-index:5;}
+.why{background:radial-gradient(circle at 50% 30%,rgba(122,13,13,.55),rgba(61,0,0,.92) 70%);padding:7rem 1.5rem;text-align:center;}
+.why h2{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(2.2rem,6vw,3.8rem);color:#fdf1e3;}
+.why .sub{font-family:"Playfair Display",serif;font-style:italic;color:rgba(255,255,255,.75);margin:.6rem auto 3rem;max-width:36em;}
+.why-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1.6rem;text-align:left;}
+.why-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:1.6rem;backdrop-filter:blur(8px);transition:transform .3s ease, box-shadow .3s ease;}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 22px 45px rgba(255,105,135,.35);}
+.why-card .ic{font-size:2rem;}
+.why-card h3{font-family:"Playfair Display",serif;margin:.6rem 0 .3rem;color:#fdf1e3;}
+.why-card p{color:rgba(255,247,238,.8);line-height:1.65;margin:0;font-size:.95rem;}
+.float-heart,.float-petal{position:absolute;pointer-events:none;animation:rise linear infinite;opacity:0;}
+@keyframes rise{0%{transform:translateY(15px) scale(.7) rotate(0deg);opacity:0}12%{opacity:.85}85%{opacity:.5}100%{transform:translateY(-55vh) scale(1.05) rotate(24deg);opacity:0}}
+.section{position:relative;overflow:hidden;}
+.reasons{background:radial-gradient(circle at 50% 30%,rgba(122,13,13,.55),rgba(61,0,0,.92) 70%);padding:7rem 1.5rem;text-align:center;}
+.reasons h2{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(2.2rem,6vw,3.8rem);color:#fdf1e3;}
+.reasons .sub{font-family:"Playfair Display",serif;font-style:italic;color:rgba(255,255,255,.75);margin:.6rem auto 3rem;max-width:38em;}
+.reasons-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.6rem;text-align:left;}
+.reason-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:1.6rem;backdrop-filter:blur(8px);transition:transform .3s ease, box-shadow .3s ease;}
+.reason-card:hover{transform:translateY(-6px);box-shadow:0 22px 45px rgba(255,105,135,.35);}
+.reason-card .ic{font-size:2rem;}
+.reason-card h3{font-family:"Playfair Display",serif;margin:.6rem 0 .3rem;color:#fdf1e3;}
+.reason-card p{color:rgba(255,247,238,.8);line-height:1.65;margin:0;font-size:.95rem;}
+</style>
+<script>
+(function(){
+  var hearts = ['♥','❤','💗','💖','🌸','✿'];
+  document.querySelectorAll('section').forEach(function(sec){
+    var n = 7;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      s.className = (i % 2 === 0) ? 'float-heart' : 'float-petal';
+      s.textContent = hearts[(i + sec.className.length) % hearts.length];
+      s.style.left = (4 + Math.random()*92) + '%';
+      s.style.bottom = (-20 - Math.random()*40) + 'px';
+      s.style.fontSize = (14 + Math.random()*22) + 'px';
+      s.style.color = ['#ff8fab','#ffb3c6','#ff5d8f','#ffd6e0'][i % 4];
+      s.style.animationDuration = (9 + Math.random()*10) + 's';
+      s.style.animationDelay = (Math.random()*8) + 's';
+      sec.appendChild(s);
+    }
+  });
+  var h1 = document.querySelector('.hero h1'); if (h1) h1.classList.add('glow');
+})();
+</script>
+</body>
+</html>
