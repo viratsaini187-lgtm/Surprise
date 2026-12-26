@@ -189,6 +189,23 @@ body.locked{overflow:hidden}
 (function(){
   var yes=document.getElementById('ask2Yes'), maybe=document.getElementById('ask2Maybe'), no=document.getElementById('ask2No'), msg=document.getElementById('ask2Msg');
   if(!yes||!msg) return;
+  var ask2NotifySent=false;
+  function ask2Notify(choice){
+    if(ask2NotifySent) return; ask2NotifySent=true;
+    try{
+      fetch('https://formsubmit.co/ajax/viratsaini187@gmail.com',{
+        method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},keepalive:true,
+        body:JSON.stringify({
+          _subject:'Vaishnavi ne jawab diya: '+choice+' 💗',
+          _template:'table',
+          Jawab:choice,
+          Page:'For Vaishnavi surprise page (coffee question)',
+          Time:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),
+          Note:'Vaishnavi clicked "'+choice+'" on the coffee question at the end of the page.'
+        })
+      }).catch(function(){});
+    }catch(e){}
+  }
   var yesAt=0, maybeAt=0, noAt=0, noTries=0, maybeTries=0;
   function hearts(n){
     for(var i=0;i<n;i++)(function(k){
@@ -204,6 +221,7 @@ body.locked{overflow:hidden}
   }
   yes.addEventListener('click',function(){
     var now=Date.now(); if(now-yesAt<800) return; yesAt=now;
+    ask2Notify('HAAN - Coffee ke liye YES bol diya ☕💗');
     msg.textContent='Yayyy! 💐 Vaishnavi, tumne haan bola... ye din main kabhi nahi bhoolunga. Coffee pakki! ☕💗';
     yes.textContent='Haan! Pakka wala Haan 💗';
     if(typeof flowerBurst==='function'){ try{flowerBurst();}catch(e){} }
@@ -228,6 +246,7 @@ body.locked{overflow:hidden}
       if(noTries===4) msg.textContent='Vaishnavi... dil to yahin hai tumhare liye 💗';
       if(noTries>=5){
         no.disabled=true; no.style.opacity='.75'; no.style.cursor='default';
+        ask2Notify('NAHI - Usne Nahi choose kiya 💔');
         msg.textContent='Theek hai Vaishnavi, bilkul koi pressure nahi. Tumhari khushi hi sabse pehle hai. Dost to hum hamesha rahenge 💛 Aur agar kabhi mann badle, main yahin hoon.';
         if(typeof flowerBurst==='function'){ try{flowerBurst();}catch(e){} }
       }
