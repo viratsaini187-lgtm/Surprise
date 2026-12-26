@@ -348,8 +348,9 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
   function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
   resize();addEventListener('resize',resize);
   var icons=['♥','❤','✿','✨'];
-  for(var i=0;i<38;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:10+Math.random()*20,v:.25+Math.random()*.7,drift:Math.random()*6.28,icon:icons[i%icons.length],a:.25+Math.random()*.5});
+  for(var i=0;i<18;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:10+Math.random()*20,v:.25+Math.random()*.7,drift:Math.random()*6.28,icon:icons[i%icons.length],a:.25+Math.random()*.5});
   (function loop(){
+    if(document.hidden){requestAnimationFrame(loop);return;}
     ctx.clearRect(0,0,W,H);
     parts.forEach(function(p){
       p.y-=p.v;p.drift+=.015;p.x+=Math.sin(p.drift)*.4;
@@ -362,7 +363,7 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
   /* --- sparkle trail under finger / mouse --- */
   var last=0;
   addEventListener('pointermove',function(e){
-    var now=Date.now(); if(now-last<55)return; last=now;
+    var now=Date.now(); if(now-last<140)return; last=now; if(document.querySelectorAll('.sparkle').length>14)return;
     var s=document.createElement('span');s.className='sparkle';s.textContent=['✨','♥','✿'][Math.random()*3|0];
     s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);
     setTimeout(function(){s.remove()},950);
@@ -370,7 +371,7 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
 
   /* --- tap / click anywhere = little hearts burst --- */
   addEventListener('pointerdown',function(e){
-    if(e.target.closest('iframe'))return;
+    try{ if(e.target && e.target.closest && e.target.closest('iframe'))return; }catch(_){}
     for(var i=0;i<6;i++){
       var h=document.createElement('span');h.className='burst-heart';h.textContent=['💗','🌸','♥','✨'][i%4];
       h.style.left=(e.clientX+(Math.random()*70-35))+'px';h.style.top=(e.clientY+(Math.random()*30-15))+'px';
@@ -381,11 +382,11 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
   /* --- draggable polaroids --- */
   document.querySelectorAll('.polaroid').forEach(function(card){
     card.addEventListener('pointerdown',function(e){
-      card.setPointerCapture&&card.setPointerCapture(e.pointerId);
+      try{ card.setPointerCapture && card.setPointerCapture(e.pointerId); }catch(_){}
       var r=card.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;
       card.style.zIndex=20;card.style.animation='none';
       function move(ev){
-        var hero=card.offsetParent.getBoundingClientRect();
+        var op=card.offsetParent||document.body; var hero=op.getBoundingClientRect();
         card.style.left=Math.min(Math.max(ev.clientX-hero.left-ox,-20),hero.width-r.width+20)+'px';
         card.style.top=Math.min(Math.max(ev.clientY-hero.top-oy,-10),hero.height-r.height+10)+'px';
         card.style.right='auto';card.style.bottom='auto';
@@ -409,9 +410,9 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
   if(yes){
     yes.addEventListener('click',function(){
       if(typeof flowerBurst==='function')flowerBurst();
-      msg.textContent='Yayyy! 💐 Vaishnavi, tumne haan bola... ye din main kabhi nahi bhoolunga. Coffee pakki! ☕💗';
+      if(msg)msg.textContent='Yayyy! 💐 Vaishnavi, tumne haan bola... ye din main kabhi nahi bhoolunga. Coffee pakki! ☕💗';
       yes.textContent='Haan! Pakka wala Haan 💗';
-      for(var i=0;i<24;i++)(function(n){
+      for(var i=0;i<14;i++)(function(n){
         setTimeout(function(){
           var h=document.createElement('span');h.className='burst-heart';h.textContent=['💗','🌸','💖'][n%3];
           h.style.left=(innerWidth/2+(Math.random()*400-200))+'px';h.style.top=(innerHeight/2+(Math.random()*200-100))+'px';
@@ -431,7 +432,7 @@ section,.hero,.letter,.songs,.final,.why,.reasons{position:relative;z-index:1}
     }
     maybe.addEventListener('mouseenter',dodge);
     maybe.addEventListener('click',dodge);
-    maybe.addEventListener('touchstart',function(e){e.preventDefault();dodge()},{passive:false});
+    maybe.addEventListener('touchstart',function(){dodge()},{passive:true});
   }
 })();
 </script>
@@ -479,6 +480,7 @@ h2{letter-spacing:.01em}
   function rs(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];for(var i=0;i<130;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.4,p:Math.random()*6.28,hue:Math.random()<.25?'#ffd6e0':'#ffffff'})}
   rs();addEventListener('resize',rs);
   (function twinkle(t){
+    if(document.hidden){requestAnimationFrame(twinkle);return;}
     x.clearRect(0,0,W,H);
     stars.forEach(function(s){
       var a=.35+.65*Math.abs(Math.sin(t/900+s.p));
@@ -518,7 +520,7 @@ h2{letter-spacing:.01em}
   ];
   var clicks=0, yesScale=1;
   function onNoAttempt(e){
-    if(e) e.preventDefault();
+    try{ if(e && e.preventDefault) e.preventDefault(); }catch(_){}
     clicks++;
     no.textContent = lines[Math.min(clicks, lines.length-1)];
     // run away
@@ -543,7 +545,7 @@ h2{letter-spacing:.01em}
   }
   no.addEventListener('mouseenter', onNoAttempt);
   no.addEventListener('click', onNoAttempt);
-  no.addEventListener('touchstart', onNoAttempt, {passive:false});
+  no.addEventListener('touchstart', onNoAttempt, {passive:true});
 })();
 </script>
 
