@@ -232,7 +232,7 @@ function flowerBurst(){
   var err = document.getElementById('lockErr');
   var PASSWORDS = ['000000','vaishnavi'];
   function unlock(){
-    sessionStorage.setItem('vaishnavi-unlocked','1'); flowerBurst();
+    sessionStorage.setItem('vaishnavi-unlocked','1');
     document.body.classList.remove('locked');
     lock.classList.add('gone');
     setTimeout(function(){ lock.remove(); }, 700);
