@@ -64,6 +64,9 @@ body.locked{overflow:hidden}
 
 #flower-burst{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}
 #flower-burst span{position:absolute;line-height:1;will-change:transform,opacity}
+
+.btn-no{background:transparent;color:rgba(255,247,238,.85);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:1rem 1.8rem;font:600 1rem Poppins,sans-serif;cursor:pointer;transition:transform .3s ease,background .3s}
+.btn-no:hover{background:rgba(255,255,255,.08)}
 </style>
 </head>
 <body class="locked">
@@ -146,6 +149,7 @@ body.locked{overflow:hidden}
   <div class="ask-btns">
     <button class="btn-yes" id="yesBtn" type="button">Haan, coffee chalte hain ☕</button>
     <button class="btn-maybe" id="maybeBtn" type="button">Sochungi... 💭</button>
+    <button class="btn-no" id="noBtn" type="button">Nahi 💔</button>
   </div>
   <div id="askMsg" role="status"></div>
 </section>
@@ -501,5 +505,46 @@ h2{letter-spacing:.01em}
   if(h1){h1.style.animation='shimmer 5s linear infinite, heroFloat 5s ease-in-out infinite';var st=document.createElement('style');st.textContent='@keyframes heroFloat{50%{transform:translateY(-7px)}}';document.head.appendChild(st);}
 })();
 </script>
+
+<script>
+(function(){
+  var no=document.getElementById('noBtn'), yes=document.getElementById('yesBtn'), msg=document.getElementById('askMsg');
+  if(!no||!yes) return;
+  var lines=[
+    'Nahi? 🥺','Pakka nahi? Ek baar aur soch lo...','Vaishnavi pleaseee 💗',
+    'Coffee to sirf ek hai, promise! ☕','Dekho, "Nahi" wala button bhaag raha hai 😅',
+    'Button thak gaya... ab to Haan hi bacha hai 💗'
+  ];
+  var clicks=0, yesScale=1;
+  function onNoAttempt(e){
+    if(e) e.preventDefault();
+    clicks++;
+    no.textContent = lines[Math.min(clicks, lines.length-1)];
+    // run away
+    no.style.transform='translate('+(Math.random()*200-100)+'px,'+(Math.random()*80-40)+'px) rotate('+(Math.random()*12-6)+'deg)';
+    // make Yes bigger each time — cute pressure 😄
+    yesScale = Math.min(yesScale*1.18, 1.9);
+    yes.style.transform='scale('+yesScale+')';
+    if(clicks===2) msg.textContent='Arey, "Nahi" dabane ja rahi ho? Ek coffee hai bas, pleaseee 🥺💗';
+    if(clicks===4) msg.textContent='Vaishnavi... button to bhaag gaya, dil to yahin hai tumhare liye 💗';
+    if(clicks>=6){
+      // finally accept, no hard feelings
+      no.style.transform='none';
+      no.textContent='Theek hai, koi baat nahi 💛';
+      msg.textContent='Theek hai Vaishnavi, bilkul koi pressure nahi. Tumhari khushi hi sabse pehle hai. Dost to hum hamesha rahenge 💛 Aur agar kabhi mann badle, main yahin hoon.';
+      if(typeof flowerBurst==='function') setTimeout(flowerBurst, 250);
+      no.disabled=true; no.style.opacity='.75'; no.style.cursor='default';
+      // stop dodging after accept
+      no.removeEventListener('mouseenter', onNoAttempt);
+      no.removeEventListener('click', onNoAttempt);
+      no.removeEventListener('touchstart', onNoAttempt);
+    }
+  }
+  no.addEventListener('mouseenter', onNoAttempt);
+  no.addEventListener('click', onNoAttempt);
+  no.addEventListener('touchstart', onNoAttempt, {passive:false});
+})();
+</script>
+
 </body>
 </html>
